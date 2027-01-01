@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o '*.zip'
+      - run: |
+          sed -i 's/applicationId = "com.barisal.sangbad"/applicationId = "com.barisal.sangbad.live"/; s/^android {/android {\n    buildTypes { getByName("debug") { isDebuggable = false } }/' app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
